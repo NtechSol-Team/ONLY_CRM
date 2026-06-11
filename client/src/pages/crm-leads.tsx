@@ -34,6 +34,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import type { Lead, CRMInteraction, CRMTask } from "@shared/schema";
 import { format } from "date-fns";
+import { getErrorMessage } from "@/lib/utils";
 
 export default function CRMLeads() {
   const [, setLocation] = useLocation();
@@ -122,6 +123,13 @@ export default function CRMLeads() {
       setIsAddDialogOpen(false);
       form.reset();
     },
+    onError: (err: any) => {
+      toast({
+        title: "Failed to create lead",
+        description: getErrorMessage(err),
+        variant: "destructive",
+      });
+    },
   });
 
   const updateLeadStatusMutation = useMutation({
@@ -139,6 +147,13 @@ export default function CRMLeads() {
       toast({
         title: "Lead Updated",
         description: "Lead status has been changed successfully.",
+      });
+    },
+    onError: (err: any) => {
+      toast({
+        title: "Failed to update status",
+        description: getErrorMessage(err),
+        variant: "destructive",
       });
     },
   });
@@ -175,6 +190,13 @@ export default function CRMLeads() {
       setActiveLead(null);
       interactionForm.reset();
     },
+    onError: (err: any) => {
+      toast({
+        title: "Failed to log interaction",
+        description: getErrorMessage(err),
+        variant: "destructive",
+      });
+    },
   });
 
   const updateInteractionMutation = useMutation({
@@ -206,6 +228,13 @@ export default function CRMLeads() {
         nextCallingDate: "",
       });
     },
+    onError: (err: any) => {
+      toast({
+        title: "Failed to update interaction",
+        description: getErrorMessage(err),
+        variant: "destructive",
+      });
+    },
   });
 
   const deleteLeadMutation = useMutation({
@@ -218,6 +247,13 @@ export default function CRMLeads() {
       toast({
         title: "Lead Deleted",
         description: "The CRM lead has been permanently removed.",
+      });
+    },
+    onError: (err: any) => {
+      toast({
+        title: "Failed to delete lead",
+        description: getErrorMessage(err),
+        variant: "destructive",
       });
     },
   });
@@ -254,7 +290,7 @@ export default function CRMLeads() {
     onError: (err: any) => {
       toast({
         title: "Conversion Failed",
-        description: err.message,
+        description: getErrorMessage(err),
         variant: "destructive",
       });
     }

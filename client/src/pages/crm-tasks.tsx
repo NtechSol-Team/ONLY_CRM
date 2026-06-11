@@ -19,7 +19,7 @@ import { Form, FormLabel } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import type { CRMTask, Patient, Lead } from "@shared/schema";
-import { extractPaginatedData } from "@/lib/utils";
+import { extractPaginatedData, getErrorMessage } from "@/lib/utils";
 import { format } from "date-fns";
 
 export default function CRMTasks() {
@@ -90,6 +90,13 @@ export default function CRMTasks() {
       setIsAddDialogOpen(false);
       form.reset();
     },
+    onError: (err: any) => {
+      toast({
+        title: "Failed to create task",
+        description: getErrorMessage(err),
+        variant: "destructive",
+      });
+    },
   });
 
   const updateTaskStatusMutation = useMutation({
@@ -104,6 +111,13 @@ export default function CRMTasks() {
         description: "Task status has been updated.",
       });
     },
+    onError: (err: any) => {
+      toast({
+        title: "Failed to update task",
+        description: getErrorMessage(err),
+        variant: "destructive",
+      });
+    },
   });
 
   const deleteTaskMutation = useMutation({
@@ -116,6 +130,13 @@ export default function CRMTasks() {
       toast({
         title: "Task Deleted",
         description: "Task reminder removed successfully.",
+      });
+    },
+    onError: (err: any) => {
+      toast({
+        title: "Failed to delete task",
+        description: getErrorMessage(err),
+        variant: "destructive",
       });
     },
   });
@@ -181,7 +202,7 @@ export default function CRMTasks() {
     onError: (err: any) => {
       toast({
         title: "Failed to log call",
-        description: err.message,
+        description: getErrorMessage(err),
         variant: "destructive",
       });
     }
