@@ -10,7 +10,7 @@ import {
   BarChart3,
   Moon,
   Sun,
-  Heart,
+  Briefcase,
   Calendar,
   Database,
   ChevronDown,
@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/use-auth";
 
-const navItems = [
+const navItems: Array<{ path: string; label: string; icon: any; children?: any[] }> = [
   { path: "/", label: "Dashboard", icon: LayoutDashboard },
   { path: "/crm/leads", label: "Leads Manager", icon: Users },
   { path: "/crm/tasks", label: "CRM Tasks", icon: CheckSquare },
@@ -97,10 +97,10 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <div className="flex items-center justify-center w-9 h-9 rounded-md bg-primary">
-              <Heart className="w-5 h-5 text-primary-foreground" />
+              <Briefcase className="w-5 h-5 text-primary-foreground" />
             </div>
             <span className="text-lg font-semibold tracking-tight hidden sm:inline-block" data-testid="text-clinic-name">
-              Clinic CRM
+              ONLY CRM
             </span>
           </Link>
 

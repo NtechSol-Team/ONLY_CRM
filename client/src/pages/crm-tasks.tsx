@@ -228,7 +228,7 @@ export default function CRMTasks() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">CRM Tasks & Follow-ups</h1>
           <p className="text-muted-foreground text-sm">
-            Organize customer contact tasks, treatment follow-up calls, and booking confirmations
+            Organize customer contact tasks, follow-up calls, and project booking confirmations
           </p>
         </div>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
@@ -270,13 +270,13 @@ export default function CRMTasks() {
                       {...form.register("linkType")}
                     >
                       <option value="None">No Link</option>
-                      <option value="Patient">Link Patient</option>
+                      <option value="Patient">Link Client</option>
                       <option value="Lead">Link Lead</option>
                     </select>
                   </div>
                   {linkType !== "None" && (
                     <div>
-                      <FormLabel>Select {linkType}</FormLabel>
+                      <FormLabel>Select {linkType === "Patient" ? "Client" : linkType}</FormLabel>
                       <select
                         className="w-full h-10 border rounded-md px-3 bg-background"
                         {...form.register("linkId")}
@@ -301,7 +301,7 @@ export default function CRMTasks() {
                 <div>
                   <FormLabel>Task Description</FormLabel>
                   <Textarea
-                    placeholder="e.g. check on patient post treatment..."
+                    placeholder="e.g. follow up with client on proposal..."
                     {...form.register("description")}
                     required
                   />
@@ -467,7 +467,7 @@ export default function CRMTasks() {
                       {task.patientId && (
                         <span className="flex items-center gap-1 bg-sky-50 text-sky-600 px-1.5 py-0.5 rounded text-[10px] border border-sky-100 font-medium">
                           <LinkIcon className="w-3 h-3" />
-                          Patient: {task.patientName}
+                          Client: {task.patientName}
                         </span>
                       )}
 
@@ -559,7 +559,7 @@ export default function CRMTasks() {
                     <span>Due: {format(new Date(taskToLog.dueDate), "dd MMM yyyy")}</span>
                     {taskToLog.patientName && (
                       <span className="bg-sky-50 text-sky-600 px-1.5 py-0.5 rounded text-[10px] border border-sky-100 font-medium">
-                        Patient: {taskToLog.patientName}
+                        Client: {taskToLog.patientName}
                       </span>
                     )}
                     {taskToLog.leadName && (

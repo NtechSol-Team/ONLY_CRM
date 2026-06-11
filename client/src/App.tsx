@@ -46,7 +46,7 @@ function Router() {
 
 function App() {
   return (
-    <ThemeProvider defaultTheme="light" storageKey="clinic-care-theme">
+    <ThemeProvider defaultTheme="light" storageKey="only-crm-theme">
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <TooltipProvider>

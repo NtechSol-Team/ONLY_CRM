@@ -34,7 +34,7 @@ export default function CRMDashboard() {
 
   const sendWhatsAppBirthday = (name: string, phone: string) => {
     const cleanPhone = phone.replace(/\D/g, "");
-    const message = encodeURIComponent(`Dear ${name}, Mulani Skin Clinic wishes you a very Happy Birthday! May your day be filled with joy and glow. 🎂✨`);
+    const message = encodeURIComponent(`Dear ${name}, ONLY CRM wishes you a very Happy Birthday! May your day be filled with joy and success. 🎂✨`);
     const waUrl = `https://wa.me/${cleanPhone.startsWith("91") ? cleanPhone : "91" + cleanPhone}?text=${message}`;
     window.open(waUrl, "_blank");
   };
@@ -65,7 +65,7 @@ export default function CRMDashboard() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">CRM Dashboard</h1>
           <p className="text-muted-foreground text-sm">
-            Monitor marketing funnels, customer acquisition, and patient follow-ups
+            Monitor marketing funnels, customer acquisition, and client follow-ups
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -135,7 +135,7 @@ export default function CRMDashboard() {
         <Card className="flex flex-col h-[400px]">
           <CardHeader className="pb-2">
             <CardTitle className="text-base font-semibold">Lead Acquisition Channels</CardTitle>
-            <CardDescription>Breakdown of patient registration sources</CardDescription>
+            <CardDescription>Breakdown of client acquisition sources</CardDescription>
           </CardHeader>
           <CardContent className="flex-1 min-h-0">
             {stats?.sourcesBreakdown && stats.sourcesBreakdown.length > 0 ? (
@@ -154,7 +154,7 @@ export default function CRMDashboard() {
                       <Cell key={`cell-${index}`} fill={getSourceColor(index)} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(value) => [`${value} Patients`, 'Total']} />
+                  <Tooltip formatter={(value) => [`${value} Clients`, 'Total']} />
                   <Legend verticalAlign="bottom" height={36} />
                 </PieChart>
               </ResponsiveContainer>
@@ -171,13 +171,13 @@ export default function CRMDashboard() {
         <Card className="flex flex-col h-[400px]">
           <CardHeader className="pb-2">
             <CardTitle className="text-base font-semibold">Upcoming Birthdays</CardTitle>
-            <CardDescription>Patient birthdays in the next 7 days</CardDescription>
+            <CardDescription>Client birthdays in the next 7 days</CardDescription>
           </CardHeader>
           <CardContent className="flex-1 overflow-y-auto min-h-0">
             {!stats?.upcomingBirthdays || stats.upcomingBirthdays.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-muted-foreground">
                 <Gift className="w-10 h-10 mb-2 text-pink-500/50" />
-                <p className="text-sm">No upcoming patient birthdays found</p>
+                <p className="text-sm">No upcoming client birthdays found</p>
               </div>
             ) : (
               <div className="space-y-3">

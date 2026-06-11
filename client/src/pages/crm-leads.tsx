@@ -222,8 +222,46 @@ export default function CRMLeads() {
     },
   });
 
+  const convertLeadMutation = useMutation({
+    mutationFn: async (lead: Lead) => {
+      // 1. Create client (patient) record
+      const phoneStr = (lead.phone && lead.phone.trim().length === 10) ? lead.phone : "0000000000";
+      const res = await apiRequest("POST", "/api/patients", {
+        name: lead.name,
+        phone: phoneStr,
+        registrationDate: format(new Date(), "yyyy-MM-dd"),
+        status: "Active",
+        source: lead.source || "Walk-in",
+      });
+      const client = await res.json();
+      
+      // 2. Update lead status to "Converted" and link client ID
+      return await apiRequest("PATCH", `/api/crm/leads/${lead.id}`, {
+        ...lead,
+        status: "Converted",
+        convertedPatientId: client.id,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/crm/leads"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/patients"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/crm/stats"] });
+      toast({
+        title: "Lead Converted",
+        description: "Lead has been successfully converted into an active client.",
+      });
+    },
+    onError: (err: any) => {
+      toast({
+        title: "Conversion Failed",
+        description: err.message,
+        variant: "destructive",
+      });
+    }
+  });
+
   const handleConvertLead = (lead: Lead) => {
-    updateLeadStatusMutation.mutate({ id: lead.id, status: "Converted" });
+    convertLeadMutation.mutate(lead);
   };
 
   const filteredLeads = leads.filter((lead) => {
@@ -261,7 +299,7 @@ export default function CRMLeads() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Leads Pipeline</h1>
           <p className="text-muted-foreground text-sm">
-            Track inquiries, update lead status, and convert leads into registered clinic patients
+            Track inquiries, update lead status, and convert leads into active clients
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -325,7 +363,7 @@ export default function CRMLeads() {
                 </div>
                 <div>
                   <FormLabel>Lead Notes / Inquiry Details</FormLabel>
-                  <Textarea placeholder="e.g. interested in laser treatment price..." {...form.register("notes")} />
+                  <Textarea placeholder="e.g. interested in service pricing and packages..." {...form.register("notes")} />
                 </div>
                 <div className="flex justify-end gap-3 pt-2">
                   <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)}>
